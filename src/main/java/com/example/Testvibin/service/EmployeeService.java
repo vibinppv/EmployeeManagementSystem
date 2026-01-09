@@ -8,6 +8,7 @@ import com.example.Testvibin.repository.EmployeeRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.ObjectUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -66,10 +67,18 @@ public class EmployeeService {
     public EmployeeResponse updateEmployee(String empCode, EmployeeRequest employeeRequest) {
         Employeelist existingEmployee = employeeRepository.findByEmpCode(empCode)
                 .orElseThrow(() -> new IdNotFound("Employee not found with empCode: " + empCode));
-        existingEmployee.setName(employeeRequest.getName());
-        existingEmployee.setEmail(employeeRequest.getEmail());
-        existingEmployee.setDepartment(employeeRequest.getDepartment());
-        existingEmployee.setSalary(employeeRequest.getSalary());
+         if(employeeRequest.getName() != null){
+             existingEmployee.setName(employeeRequest.getName());
+         }
+         if(employeeRequest.getEmail() != null){
+             existingEmployee.setEmail(employeeRequest.getEmail());
+         }
+         if(employeeRequest.getDepartment() != null){
+                existingEmployee.setDepartment(employeeRequest.getDepartment());
+         }
+         if(employeeRequest.getSalary() != 0.0){
+                existingEmployee.setSalary(employeeRequest.getSalary());
+         }
 
        Employeelist savedemployee = employeeRepository.save(existingEmployee);
 
